@@ -1,0 +1,47 @@
+:root{--green:#0b7a3b;--dark:#075a2b;--pale:#eaf6ee;--line:#cfe3d6;--text:#10231a;--red:#b3261e}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--pale);color:var(--text);font:18px/1.4 system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+header{background:var(--green);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;display:flex;gap:8px;align-items:center}
+header div{flex:1}h1{margin:0;font-size:24px}header p{margin:0;font-size:14px}
+h2{margin:0 0 8px;font-size:20px}
+main{max-width:640px;margin:0 auto;padding:12px;display:grid;gap:12px}
+.card{background:#fff;border-radius:16px;padding:14px;border:1px solid var(--line);min-width:0}
+label{display:block;font-size:14px;margin:6px 0;min-width:0}
+input,select{width:100%;font:inherit;font-size:18px;padding:11px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--text);min-width:0}
+input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #f2a900;outline-offset:2px}
+.check{display:flex;gap:10px;align-items:center;font-size:16px}.check input{width:22px;height:22px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px}
+button{font:inherit;cursor:pointer;touch-action:manipulation}
+.btn{min-height:48px;padding:10px 14px;border-radius:12px;border:2px solid var(--green);background:#fff;color:var(--dark);font-weight:600}
+.primary{background:var(--green);color:#fff}.wide{width:100%;margin:8px 0}
+.ghost{background:transparent;color:#fff;border:1px solid #fff;border-radius:10px;padding:8px 12px;font-size:15px}
+#status{font-weight:700;font-size:20px}
+.hint{color:#4c6156;font-size:15px;margin:4px 0}
+#heard{background:var(--pale);border-radius:10px;padding:8px 10px;font-size:16px}
+.typed{display:flex;gap:8px;margin:8px 0}
+summary{color:var(--dark);padding:6px 0;cursor:pointer}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr) 48px;gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row .name{grid-column:1/-1}
+.row .price{font-weight:700;text-align:right}
+.row .del{border:0;border-radius:10px;background:#fdecea;color:var(--red);font-size:22px}
+.row.bad input.price,.row.bad input.name{border-color:var(--red);background:#fff6f5}
+.row .why{grid-column:1/-1;color:var(--red);font-size:14px;margin:0}
+.total{display:flex;justify-content:space-between;align-items:center;background:var(--green);color:#fff;border-radius:12px;padding:12px 16px;margin-top:10px;gap:8px}
+.total strong{font-size:32px;overflow-wrap:anywhere}
+.dock{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
+.dockTotal{min-width:0;font-size:14px}.dockTotal strong{display:block;font-size:24px;color:var(--dark);overflow-wrap:anywhere}
+#mic{width:84px;height:84px;border-radius:50%;border:5px solid #fff;background:var(--green);color:#fff;box-shadow:0 6px 20px #0004;display:grid;place-items:center}
+#mic.on{background:var(--red);animation:pulse 1.2s infinite}
+#mic:disabled{opacity:.6}
+#micLabel{font-size:15px;font-weight:600;text-align:right}
+@keyframes pulse{50%{box-shadow:0 0 0 14px #b3261e40}}
+@media (prefers-reduced-motion:reduce){#mic.on{animation:none}}
+dialog{border:0;border-radius:16px;width:min(560px,94vw);max-height:88dvh;padding:16px;color:var(--text)}
+dialog::backdrop{background:#0008}
+.error{color:var(--red);margin:6px 0;font-size:15px}
+#toast{position:fixed;top:12px;left:12px;right:12px;max-width:600px;margin:auto;background:#10231a;color:#fff;border-radius:12px;padding:12px 16px;display:flex;justify-content:space-between;gap:12px;align-items:center;z-index:9}
+#toast button{background:none;border:0;color:#8ee6b0;font-weight:700}
+#printArea{display:none}
+@media (min-width:900px){main{max-width:1000px;grid-template-columns:1fr 1.2fr;align-items:start}main .card:nth-child(3){grid-column:2;grid-row:1/span 3}}
+@media print{body{background:#fff;padding:0}header,main,.dock,#toast,dialog{display:none!important}#printArea{display:block;white-space:pre-wrap;font:14px/1.5 monospace;margin:0}}
